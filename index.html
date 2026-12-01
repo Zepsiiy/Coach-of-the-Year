@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TU Esports Awards</title>
+  <title>Coach of the Year</title>
 
   <!-- Google Fonts: Rajdhani (Tactical CS2-style) & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,11 +23,12 @@
           },
           colors: {
             cs: {
-              bg: '#0f141c',
-              panel: '#161d27',
-              surface: '#1b222c',
-              border: '#2a3444',
+              bg: '#0d1117',
+              panel: '#141923',
+              surface: '#1b222e',
+              border: '#273142',
               gold: '#f5c542',
+              stattrak: '#cf6a32',
               green: '#2ecc71',
             }
           }
@@ -37,15 +38,15 @@
   </script>
 
   <style>
-    /* Base CS2 Dark Metallic Background & Vignette */
+    /* Base CS2 Dark Gunmetal Background */
     body {
-      background-color: #0f141c;
+      background-color: #0d1117;
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(42, 58, 82, 0.35) 0%, rgba(15, 20, 28, 0.95) 65%),
+        radial-gradient(circle at 50% 0%, rgba(44, 62, 90, 0.32) 0%, rgba(13, 17, 23, 0.97) 62%),
         repeating-linear-gradient(
           45deg,
-          rgba(255, 255, 255, 0.012) 0px,
-          rgba(255, 255, 255, 0.012) 1px,
+          rgba(255, 255, 255, 0.011) 0px,
+          rgba(255, 255, 255, 0.011) 1px,
           transparent 1px,
           transparent 12px
         );
@@ -58,30 +59,30 @@
     .roulette-vignette {
       background: linear-gradient(
         90deg,
-        rgba(11, 15, 22, 0.96) 0%,
-        rgba(11, 15, 22, 0.65) 10%,
-        rgba(11, 15, 22, 0) 24%,
-        rgba(11, 15, 22, 0) 76%,
-        rgba(11, 15, 22, 0.65) 90%,
-        rgba(11, 15, 22, 0.96) 100%
+        rgba(9, 13, 19, 0.97) 0%,
+        rgba(9, 13, 19, 0.68) 10%,
+        rgba(9, 13, 19, 0) 24%,
+        rgba(9, 13, 19, 0) 76%,
+        rgba(9, 13, 19, 0.68) 90%,
+        rgba(9, 13, 19, 0.97) 100%
       );
       pointer-events: none;
     }
 
     /* Glowing Center Indicator Line */
     .center-line {
-      background: linear-gradient(180deg, #f5c542 0%, #ffe699 50%, #f5c542 100%);
-      box-shadow: 0 0 14px rgba(245, 197, 66, 0.85), 0 0 28px rgba(245, 197, 66, 0.45);
-      transition: transform 60ms ease-out;
+      background: linear-gradient(180deg, #f5c542 0%, #fff0b3 50%, #f5c542 100%);
+      box-shadow: 0 0 14px rgba(245, 197, 66, 0.9), 0 0 28px rgba(245, 197, 66, 0.45);
+      transition: transform 55ms ease-out;
     }
     .center-line.tick-pulse {
-      transform: translateX(-50%) scaleX(1.65);
-      filter: brightness(1.3);
+      transform: translateX(-50%) scaleX(1.7);
+      filter: brightness(1.35);
     }
 
     /* Card Metallic Sheen */
     .cs-card-sheen {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.01) 45%, rgba(0, 0, 0, 0.25) 100%);
+      background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.01) 45%, rgba(0, 0, 0, 0.28) 100%);
     }
 
     /* Rotating Spotlight for Winner Modal */
@@ -93,23 +94,23 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 680px;
-      height: 680px;
+      width: 720px;
+      height: 720px;
       border-radius: 50%;
       background: repeating-conic-gradient(
         from 0deg,
-        var(--winner-glow, rgba(245, 197, 66, 0.22)) 0deg 14deg,
+        var(--winner-glow, rgba(245, 197, 66, 0.25)) 0deg 14deg,
         transparent 14deg 30deg
       );
-      mask-image: radial-gradient(circle, rgba(0,0,0,0.85) 10%, rgba(0,0,0,0) 68%);
-      -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,0.85) 10%, rgba(0,0,0,0) 68%);
+      mask-image: radial-gradient(circle, rgba(0,0,0,0.88) 10%, rgba(0,0,0,0) 68%);
+      -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,0.88) 10%, rgba(0,0,0,0) 68%);
       animation: spinSlow 24s linear infinite;
       pointer-events: none;
     }
 
     /* Modal Entrance Animation */
     @keyframes modalPop {
-      0% { opacity: 0; transform: scale(0.84) translateY(16px); }
+      0% { opacity: 0; transform: scale(0.84) translateY(18px); }
       70% { opacity: 1; transform: scale(1.02) translateY(-2px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
@@ -121,8 +122,8 @@
     @keyframes floatUp {
       0% { transform: translateY(0) scale(0.6); opacity: 0; }
       20% { opacity: 0.9; }
-      80% { opacity: 0.5; }
-      100% { transform: translateY(-140px) scale(1.1); opacity: 0; }
+      80% { opacity: 0.45; }
+      100% { transform: translateY(-150px) scale(1.1); opacity: 0; }
     }
     .particle {
       position: absolute;
@@ -132,13 +133,29 @@
       animation-delay: var(--delay, 0s);
     }
 
+    /* Floating Cash Delta Animation */
+    @keyframes cashFloat {
+      0% { opacity: 0; transform: translate(-50%, 8px) scale(0.85); }
+      18% { opacity: 1; transform: translate(-50%, -6px) scale(1.08); }
+      80% { opacity: 1; transform: translate(-50%, -34px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -52px) scale(0.95); }
+    }
+    .cash-float-anim {
+      animation: cashFloat 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* CS2 Wear Bar Gradient */
+    .wear-bar-gradient {
+      background: linear-gradient(90deg, #22c55e 0%, #84cc16 14%, #eab308 38%, #f97316 58%, #ef4444 100%);
+    }
+
     /* Custom Range Slider */
     input[type="range"].cs-slider {
       -webkit-appearance: none;
       appearance: none;
       height: 6px;
       border-radius: 999px;
-      background: #252f3f;
+      background: #232c3b;
       outline: none;
     }
     input[type="range"].cs-slider::-webkit-slider-thumb {
@@ -148,7 +165,7 @@
       height: 16px;
       border-radius: 50%;
       background: var(--thumb-color, #f5c542);
-      border: 2px solid #0f141c;
+      border: 2px solid #0d1117;
       box-shadow: 0 0 8px var(--thumb-color, #f5c542);
       cursor: pointer;
       transition: transform 0.15s ease;
@@ -158,197 +175,287 @@
     }
 
     /* Subtle Custom Scrollbar */
-    ::-webkit-scrollbar {
-      height: 6px;
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0f141c;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #2a3444;
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #3d4b63;
-    }
+    ::-webkit-scrollbar { height: 6px; width: 6px; }
+    ::-webkit-scrollbar-track { background: #0d1117; }
+    ::-webkit-scrollbar-thumb { background: #273142; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b4963; }
   </style>
 </head>
 <body class="antialiased selection:bg-cs-gold/30 selection:text-white">
 
-  <!-- Main App Container -->
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex flex-col gap-6">
+  <!-- Floating Cash Toast Container -->
+  <div id="floatingCashContainer" class="fixed top-20 left-1/2 z-[70] pointer-events-none"></div>
 
-    <!-- Top Header -->
-    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-cs-border/80">
-      <!-- Case Title & Icon -->
-      <div class="flex items-center gap-3.5">
-        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#232d3d] to-[#131922] border border-cs-border flex items-center justify-center shadow-lg relative overflow-hidden">
-          <div class="absolute inset-x-0 bottom-0 h-1 bg-cs-gold"></div>
-          <!-- Sleek CS2 Weapon Case SVG Icon -->
-          <svg class="w-7 h-7 text-cs-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="7" width="20" height="13" rx="2" />
-            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-            <line x1="2" y1="12" x2="22" y2="12" />
-            <rect x="10" y="10.5" width="4" height="3" rx="0.5" fill="currentColor" />
-          </svg>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-cs-gold">The voting was a lie.</span>
-            <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-white/5 border border-white/10 text-slate-400">CS2</span>
+  <!-- Main App Container -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7 flex flex-col gap-6">
+
+    <!-- ==========================================
+         1. ECONOMY HEADER BAR
+         ========================================== -->
+    <header class="flex flex-col gap-4 pb-5 border-b border-cs-border/80">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- Case Title & Icon -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#232d3d] to-[#11161f] border border-cs-border flex items-center justify-center shadow-lg relative overflow-hidden shrink-0">
+            <div class="absolute inset-x-0 bottom-0 h-1 bg-cs-gold"></div>
+            <svg class="w-7 h-7 text-cs-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="13" rx="2" />
+              <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <rect x="10" y="10.5" width="4" height="3" rx="0.5" fill="currentColor" />
+            </svg>
           </div>
-          <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-wider uppercase text-white leading-tight">
-            COACH OF THE YEAR
-          </h1>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-cs-gold">The Voting was a LIE.</span>
+              <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-white/5 border border-white/10 text-slate-400">CS2</span>
+            </div>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-wider uppercase text-white leading-tight">
+              COACH OF THE YEAR
+            </h1>
+          </div>
+        </div>
+
+        <!-- Economy Stats Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 flex-1 lg:max-w-2xl">
+          <!-- Wallet Balance + Refill -->
+          <div class="col-span-2 sm:col-span-1 rounded-xl bg-cs-panel border border-cs-border px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-sm">
+            <div>
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Wallet Balance</div>
+              <div id="walletBalanceDisplay" class="font-mono text-lg sm:text-xl font-bold text-emerald-400">$100.00</div>
+            </div>
+            <button
+              id="refillBtn"
+              type="button"
+              class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-xs font-bold tracking-wide transition-all cursor-pointer shrink-0"
+              title="Add $100.00 to Wallet"
+            >
+              +$100
+            </button>
+          </div>
+
+          <!-- Inventory Value -->
+          <div class="rounded-xl bg-cs-panel border border-cs-border px-3.5 py-2.5 shadow-sm">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Inventory Value</div>
+            <div id="inventoryValueDisplay" class="font-mono text-lg sm:text-xl font-bold text-sky-400">$0.00</div>
+          </div>
+
+          <!-- Net Profit / Loss -->
+          <div class="rounded-xl bg-cs-panel border border-cs-border px-3.5 py-2.5 shadow-sm">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Net Profit / Loss</div>
+            <div id="netProfitDisplay" class="font-mono text-lg sm:text-xl font-bold text-slate-300">$0.00</div>
+          </div>
         </div>
       </div>
 
-      <!-- Header Controls: Odds Mode & Sound Toggle -->
-      <div class="flex flex-wrap items-center gap-2.5">
-        <!-- Odds Mode Toggle -->
-        <button
-          id="oddsModeBtn"
-          type="button"
-          class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-cs-panel hover:bg-cs-surface border border-cs-border text-xs sm:text-sm font-medium text-slate-200 transition-all cursor-pointer"
-          title="Switch between Equal 25% odds and Custom Weights"
-        >
-          <svg class="w-4 h-4 text-cs-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="4" y1="21" x2="4" y2="14" /><line x1="4" y1="10" x2="4" y2="3" />
-            <line x1="12" y1="21" x2="12" y2="12" /><line x1="12" y1="8" x2="12" y2="3" />
-            <line x1="20" y1="21" x2="20" y2="16" /><line x1="20" y1="12" x2="20" y2="3" />
-            <line x1="1" y1="14" x2="7" y2="14" /><line x1="9" y1="8" x2="15" y2="8" /><line x1="17" y1="16" x2="23" y2="16" />
-          </svg>
-          <span id="oddsModeLabel">Odds: Equal 25%</span>
-        </button>
+      <!-- Secondary Controls Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Case Price Toggle -->
+        <div class="flex items-center gap-1.5 p-1 rounded-xl bg-cs-panel border border-cs-border">
+          <button
+            id="paidModeBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-cs-gold/20 text-cs-gold border border-cs-gold/40"
+          >
+            $2.50 / Case
+          </button>
+          <button
+            id="freeModeBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent"
+          >
+            Free Play
+          </button>
+        </div>
 
-        <!-- Sound Toggle -->
-        <button
-          id="soundToggleBtn"
-          type="button"
-          class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-cs-panel hover:bg-cs-surface border border-cs-border text-xs sm:text-sm font-medium text-slate-200 transition-all cursor-pointer"
-          aria-label="Toggle Sound"
-        >
-          <svg id="soundIconOn" class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-          </svg>
-          <svg id="soundIconOff" class="w-4 h-4 text-rose-400 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-            <line x1="23" y1="9" x2="17" y2="15" />
-            <line x1="17" y1="9" x2="23" y2="15" />
-          </svg>
-          <span id="soundLabel">Sound On</span>
-        </button>
+        <!-- Right Utility Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Fast Spin Toggle -->
+          <label class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cs-panel border border-cs-border hover:border-slate-600 cursor-pointer select-none transition-colors text-xs font-medium text-slate-300">
+            <input id="fastSpinToggle" type="checkbox" class="w-3.5 h-3.5 rounded accent-cs-gold cursor-pointer" />
+            <span>Fast Spin</span>
+          </label>
+
+          <!-- Sound Toggle -->
+          <button
+            id="soundToggleBtn"
+            type="button"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cs-panel hover:bg-cs-surface border border-cs-border text-xs font-medium text-slate-200 transition-all cursor-pointer"
+          >
+            <svg id="soundIconOn" class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            </svg>
+            <svg id="soundIconOff" class="w-4 h-4 text-rose-400 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+            <span id="soundLabel">Sound On</span>
+          </button>
+
+          <!-- Reset Stats Button -->
+          <button
+            id="resetStatsBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-cs-panel hover:bg-rose-500/15 border border-cs-border hover:border-rose-500/35 text-xs font-medium text-slate-400 hover:text-rose-300 transition-all cursor-pointer"
+          >
+            Reset Stats
+          </button>
+        </div>
       </div>
     </header>
 
-    <!-- Roulette Case Opening Section -->
-    <section class="flex flex-col gap-5">
-      <!-- Roulette Viewport Frame -->
-      <div class="relative rounded-2xl bg-[#0b0f16] border border-cs-border shadow-[0_20px_50px_rgba(0,0,0,0.65)] p-1.5">
-        <!-- Top & Bottom Metallic Accent Lines -->
-        <div class="relative h-[185px] sm:h-[210px] w-full overflow-hidden rounded-xl bg-gradient-to-b from-[#111722] via-[#151c28] to-[#0f141d]" id="rouletteViewport">
+    <!-- ==========================================
+         2. AUTHENTIC CS2 ROULETTE STAGE
+         ========================================== -->
+    <section class="flex flex-col gap-4">
+      <div class="relative rounded-2xl bg-[#090d13] border border-cs-border shadow-[0_20px_50px_rgba(0,0,0,0.7)] p-1.5">
+        <div class="relative h-[185px] sm:h-[210px] w-full overflow-hidden rounded-xl bg-gradient-to-b from-[#101621] via-[#151d2b] to-[#0e131c]" id="rouletteViewport">
 
           <!-- Horizontal Sliding Track -->
           <div
             id="rouletteTrack"
             class="absolute top-0 left-0 h-full flex items-center will-change-transform"
             style="transform: translate3d(0px, 0px, 0px);"
-          >
-            <!-- Cards dynamically populated by JS -->
-          </div>
+          ></div>
 
           <!-- Left & Right Vignette Shadows -->
           <div class="absolute inset-0 roulette-vignette z-10"></div>
 
-          <!-- Center Gold Indicator Line & Pointers -->
+          <!-- Center Gold Selector Line & Pointers -->
           <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 z-20 pointer-events-none flex flex-col items-center justify-between">
-            <!-- Top Triangle Pointer -->
             <div class="w-0 h-0 border-l-[8px] border-l-transparent border-r-[8px] border-r-transparent border-t-[10px] border-t-cs-gold drop-shadow-[0_0_8px_rgba(245,197,66,0.9)]"></div>
-            <!-- Vertical Glowing Line -->
             <div id="centerIndicator" class="center-line w-[3px] flex-1 my-[-2px]"></div>
-            <!-- Bottom Triangle Pointer -->
             <div class="w-0 h-0 border-l-[8px] border-l-transparent border-r-[8px] border-r-transparent border-b-[10px] border-b-cs-gold drop-shadow-[0_0_8px_rgba(245,197,66,0.9)]"></div>
           </div>
         </div>
       </div>
 
-      <!-- Action Controls Bar -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <!-- Unlock Button & Inline Status Message -->
+      <div class="flex flex-col items-center gap-2">
         <button
           id="unlockBtn"
           type="button"
-          class="w-full sm:w-auto min-w-[260px] px-8 py-3.5 rounded-xl font-display text-xl font-bold uppercase tracking-[0.12em] text-white
+          class="w-full sm:w-auto min-w-[290px] px-8 py-3.5 rounded-xl font-display text-xl font-bold uppercase tracking-[0.12em] text-white
                  bg-gradient-to-b from-[#2ecc71] to-[#219653] hover:from-[#38db7d] hover:to-[#27ae60]
                  active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100
-                 border border-emerald-400/40 shadow-[0_0_24px_rgba(46,204,113,0.3)] hover:shadow-[0_0_32px_rgba(46,204,113,0.5)]
+                 border border-emerald-400/40 shadow-[0_0_24px_rgba(46,204,113,0.28)] hover:shadow-[0_0_32px_rgba(46,204,113,0.48)]
                  transition-all flex items-center justify-center gap-2.5 cursor-pointer"
         >
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
             <path d="M7 11V7a5 5 0 0 1 9.9-1" />
           </svg>
-          <span id="unlockBtnText">UNLOCK CONTAINER</span>
+          <span id="unlockBtnText">UNLOCK CONTAINER ($2.50)</span>
         </button>
-
-        <!-- Fast Spin Checkbox -->
-        <label class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-cs-panel border border-cs-border hover:border-slate-600 cursor-pointer select-none transition-colors">
-          <input
-            id="fastSpinToggle"
-            type="checkbox"
-            class="w-4 h-4 rounded accent-cs-gold cursor-pointer"
-          />
-          <span class="text-sm font-medium text-slate-300">Fast Spin</span>
-        </label>
+        <p id="spinStatusMsg" class="text-xs font-medium text-rose-400 min-h-[16px]"></p>
       </div>
     </section>
 
-    <!-- Items That Might Be In This Container -->
-    <section class="flex flex-col gap-3.5 mt-2">
-      <div class="flex flex-wrap items-center justify-between gap-2">
+    <!-- ==========================================
+         3. CASE CONTENTS, VALUE GUIDE & ODDS CONTROLS
+         ========================================== -->
+    <section class="flex flex-col gap-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <h2 class="font-display text-lg sm:text-xl font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
           <span class="w-1.5 h-5 rounded-full bg-cs-gold inline-block"></span>
-          Items that might be in this Container
+          Case Contents &amp; Value Guide
+          <span id="totalOpenedBadge" class="ml-2 text-xs font-sans font-medium text-slate-400 bg-cs-panel border border-cs-border px-2.5 py-0.5 rounded-full">
+            0 Opened
+          </span>
         </h2>
-        <span id="totalOpenedBadge" class="text-xs font-medium text-slate-400 bg-cs-panel border border-cs-border px-3 py-1 rounded-full">
-          Total Unboxed: 0
-        </span>
+
+        <!-- Odds Presets -->
+        <div class="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-cs-panel border border-cs-border">
+          <button data-odds="equal" class="odds-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+            Equal (25%)
+          </button>
+          <button data-odds="cs2" class="odds-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+            CS2 Rarity Odds
+          </button>
+          <button data-odds="custom" class="odds-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+            Custom Weights
+          </button>
+        </div>
       </div>
 
-      <!-- 4-Card Grid -->
-      <div id="containerItemsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Populated dynamically by JS -->
+      <!-- 4-Card Squad Grid -->
+      <div id="containerItemsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- Compact Quality Multiplier Reference Strip -->
+      <div class="rounded-xl bg-cs-panel/90 border border-cs-border px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+        <span class="font-display uppercase tracking-wider font-bold text-slate-400">Quality Multipliers:</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">FN 3.2x</span>
+          <span class="px-2 py-0.5 rounded bg-lime-500/15 border border-lime-500/30 text-lime-300 font-semibold">MW 1.9x</span>
+          <span class="px-2 py-0.5 rounded bg-yellow-500/15 border border-yellow-500/30 text-yellow-300 font-semibold">FT 1.0x</span>
+          <span class="px-2 py-0.5 rounded bg-orange-500/15 border border-orange-500/30 text-orange-300 font-semibold">WW 0.65x</span>
+          <span class="px-2 py-0.5 rounded bg-rose-500/15 border border-rose-500/30 text-rose-300 font-semibold">BS 0.40x</span>
+          <span class="px-2 py-0.5 rounded bg-[#cf6a32]/20 border border-[#cf6a32]/45 text-[#ff9357] font-semibold">StatTrak™ 2.5x</span>
+          <span class="px-2 py-0.5 rounded bg-cs-gold/15 border border-cs-gold/35 text-cs-gold font-semibold">Float &lt;0.01 (+25%)</span>
+        </div>
       </div>
     </section>
 
-    <!-- Recent Unboxings History -->
-    <section class="flex flex-col gap-3 bg-cs-panel/80 border border-cs-border rounded-2xl p-4 sm:p-5">
-      <div class="flex items-center justify-between gap-2">
-        <h3 class="font-display text-base sm:text-lg font-semibold uppercase tracking-wider text-slate-300">
-          Recent Unboxings
-        </h3>
-        <button
-          id="resetHistoryBtn"
-          type="button"
-          class="text-xs font-medium text-slate-400 hover:text-rose-400 px-2.5 py-1 rounded-lg hover:bg-rose-500/10 border border-transparent hover:border-rose-500/20 transition-all cursor-pointer"
-        >
-          Reset History
-        </button>
+    <!-- ==========================================
+         4. INVENTORY & UNBOX HISTORY TABS
+         ========================================== -->
+    <section class="rounded-2xl bg-cs-panel/85 border border-cs-border p-4 sm:p-5 flex flex-col gap-4">
+      <!-- Tabs Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-cs-border/70">
+        <div class="flex items-center gap-2">
+          <button
+            id="tabInventoryBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl font-display text-base font-bold uppercase tracking-wider transition-all cursor-pointer bg-cs-surface text-white border border-cs-gold/50"
+          >
+            Inventory (<span id="invCountTab">0</span>)
+          </button>
+          <button
+            id="tabHistoryBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl font-display text-base font-bold uppercase tracking-wider transition-all cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent"
+          >
+            Unbox History (<span id="histCountTab">0</span>)
+          </button>
+        </div>
+
+        <!-- Inventory Actions (Sort & Sell All) -->
+        <div id="inventoryControls" class="flex flex-wrap items-center gap-2">
+          <select
+            id="inventorySortSelect"
+            class="px-3 py-1.5 rounded-lg bg-[#0f141d] border border-cs-border text-xs font-medium text-slate-200 focus:outline-none focus:border-cs-gold cursor-pointer"
+          >
+            <option value="newest">Sort: Newest</option>
+            <option value="value_desc">Sort: Highest Value</option>
+          </select>
+          <button
+            id="sellAllBtn"
+            type="button"
+            class="px-3.5 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-300 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            disabled
+          >
+            Sell All ($0.00)
+          </button>
+        </div>
       </div>
 
-      <div id="historyFeed" class="flex items-center gap-2 overflow-x-auto pb-1 min-h-[38px]">
-        <span class="text-xs text-slate-500 italic">No containers opened yet. Click "UNLOCK CONTAINER" to roll!</span>
-      </div>
+      <!-- Inventory Panel -->
+      <div id="inventoryPanel" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
+
+      <!-- History Panel -->
+      <div id="historyPanel" class="hidden flex-col gap-2 max-h-[380px] overflow-y-auto pr-1"></div>
     </section>
 
   </div>
 
-  <!-- Winner Showcase Modal -->
+  <!-- ==========================================
+       5. WINNER SHOWCASE MODAL (WITH SELL & BREAKDOWN)
+       ========================================== -->
   <div
     id="winnerModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/82 backdrop-blur-md overflow-y-auto"
     role="dialog"
     aria-modal="true"
   >
@@ -359,143 +466,236 @@
     <div id="modalParticles" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
 
     <!-- Modal Card -->
-    <div id="modalContent" class="relative z-10 w-full max-w-md rounded-2xl bg-gradient-to-b from-[#1b2330] to-[#11161f] border border-white/15 shadow-[0_25px_70px_rgba(0,0,0,0.85)] overflow-hidden">
-      <!-- Top Rarity Accent Bar -->
+    <div id="modalContent" class="relative z-10 w-full max-w-md rounded-2xl bg-gradient-to-b from-[#1a2230] to-[#10151e] border border-white/15 shadow-[0_25px_75px_rgba(0,0,0,0.9)] overflow-hidden my-auto">
       <div id="modalTopBar" class="h-1.5 w-full"></div>
 
-      <div class="p-6 sm:p-8 flex flex-col items-center text-center">
-        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-slate-400 mb-1">
+      <div class="p-5 sm:p-7 flex flex-col items-center text-center">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.25em] text-slate-400 mb-1.5">
           You got a new item!
         </span>
 
-        <!-- Rarity & StatTrak Tag -->
-        <div class="flex items-center gap-2 mb-5">
+        <!-- Rarity, Quality & StatTrak Tags -->
+        <div class="flex flex-wrap items-center justify-center gap-1.5 mb-4">
           <span id="modalRarityBadge" class="px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider text-white"></span>
-          <span id="modalStatTrakBadge" class="hidden px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-400 border border-amber-500/40">
+          <span id="modalQualityBadge" class="px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider border"></span>
+          <span id="modalStatTrakBadge" class="hidden px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-[#cf6a32]/25 text-[#ff9357] border border-[#cf6a32]/60">
             StatTrak™
           </span>
         </div>
 
         <!-- Winner Emblem Showcase -->
-        <div id="modalEmblemBox" class="w-36 h-36 rounded-2xl flex items-center justify-center relative mb-5 border border-white/15 shadow-2xl">
+        <div id="modalEmblemBox" class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl flex items-center justify-center relative mb-3.5 border border-white/15 shadow-2xl">
           <div id="modalEmblemGlow" class="absolute inset-0 rounded-2xl opacity-35 blur-xl"></div>
-          <span id="modalMonogram" class="relative font-display text-6xl font-bold text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]"></span>
+          <span id="modalMonogram" class="relative font-display text-5xl sm:text-6xl font-bold text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]"></span>
         </div>
 
         <!-- Winner Name -->
-        <h2 id="modalWinnerName" class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-wider text-white mb-2"></h2>
+        <h2 id="modalWinnerName" class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wider text-white leading-tight"></h2>
 
-        <!-- CS2 Flavor Metadata (Wear & Float) -->
-        <div class="w-full grid grid-cols-2 gap-2.5 my-4 p-3 rounded-xl bg-black/30 border border-white/5 text-left">
-          <div>
-            <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Exterior Wear</div>
-            <div id="modalWear" class="text-sm font-semibold text-slate-200">Factory New</div>
+        <!-- Market Value Readout & Formula Breakdown -->
+        <div class="w-full mt-3.5 p-3.5 rounded-xl bg-black/35 border border-white/10 flex flex-col items-center gap-1">
+          <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">Market Value</span>
+          <div id="modalMarketValue" class="font-mono text-3xl sm:text-4xl font-bold text-emerald-400 drop-shadow-[0_0_12px_rgba(52,211,153,0.35)]">
+            $0.00
           </div>
-          <div>
-            <div class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Float Value</div>
-            <div id="modalFloat" class="text-sm font-mono font-semibold text-cs-gold">0.01482</div>
+          <div id="modalPriceBreakdown" class="text-[11px] font-mono text-slate-400 mt-0.5 leading-relaxed"></div>
+          <div id="modalLowFloatBadge" class="hidden mt-1 px-2 py-0.5 rounded bg-cs-gold/15 border border-cs-gold/40 text-[10px] font-bold uppercase tracking-wider text-cs-gold">
+            ★ Ultra-Low Collector Float (+25%)
           </div>
         </div>
 
-        <!-- Modal Buttons -->
-        <div class="w-full flex items-center gap-3 mt-2">
+        <!-- CS2 Wear-Bar Gradient & Float Position -->
+        <div class="w-full mt-3 p-3 rounded-xl bg-black/25 border border-white/5 text-left">
+          <div class="flex items-center justify-between text-[11px] mb-1.5">
+            <span class="text-slate-400 font-medium">Float Value</span>
+            <span id="modalFloat" class="font-mono font-semibold text-slate-200">0.000000000</span>
+          </div>
+          <div class="relative h-2.5 w-full rounded-full wear-bar-gradient shadow-inner">
+            <div
+              id="modalFloatPin"
+              class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-4 rounded-sm bg-white border-2 border-[#0d1117] shadow-[0_0_8px_rgba(255,255,255,0.95)]"
+              style="left: 5%;"
+            ></div>
+          </div>
+          <div class="flex justify-between text-[9px] font-mono text-slate-500 mt-1">
+            <span>0.00 (FN)</span>
+            <span>0.15</span>
+            <span>0.38</span>
+            <span>1.00 (BS)</span>
+          </div>
+        </div>
+
+        <!-- Primary Action Buttons: SELL & KEEP -->
+        <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
           <button
-            id="modalCloseBtn"
+            id="modalSellBtn"
             type="button"
-            class="flex-1 py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 font-display text-base font-bold uppercase tracking-wider text-slate-200 transition-all cursor-pointer"
+            class="py-3 px-4 rounded-xl bg-gradient-to-b from-[#2ecc71] to-[#219653] hover:from-[#38db7d] hover:to-[#27ae60] border border-emerald-400/50 font-display text-lg font-bold uppercase tracking-wider text-white shadow-[0_0_20px_rgba(46,204,113,0.3)] transition-all cursor-pointer"
           >
-            CLOSE
+            SELL FOR $0.00
           </button>
           <button
-            id="modalOpenAnotherBtn"
+            id="modalKeepBtn"
             type="button"
-            class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-b from-[#2ecc71] to-[#219653] hover:from-[#38db7d] hover:to-[#27ae60] border border-emerald-400/40 font-display text-base font-bold uppercase tracking-wider text-white shadow-lg transition-all cursor-pointer"
+            class="py-3 px-4 rounded-xl bg-gradient-to-b from-slate-700 to-slate-800 hover:from-slate-600 hover:to-slate-700 border border-slate-500/50 font-display text-lg font-bold uppercase tracking-wider text-white shadow-md transition-all cursor-pointer"
           >
-            OPEN ANOTHER
+            KEEP IN INVENTORY
+          </button>
+        </div>
+
+        <!-- Secondary Quick-Spin Buttons -->
+        <div class="w-full grid grid-cols-2 gap-2 mt-2.5">
+          <button
+            id="modalSellAndSpinBtn"
+            type="button"
+            class="py-2 px-3 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-[11px] font-bold uppercase tracking-wider text-emerald-300 transition-all cursor-pointer"
+          >
+            Sell &amp; Open Another
+          </button>
+          <button
+            id="modalKeepAndSpinBtn"
+            type="button"
+            class="py-2 px-3 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-[11px] font-bold uppercase tracking-wider text-sky-300 transition-all cursor-pointer"
+          >
+            Keep &amp; Open Another
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Application Script -->
+  <!-- ==========================================
+       APPLICATION SCRIPT
+       ========================================== -->
   <script>
     (() => {
       // ==========================================
-      // 1. SQUAD ITEMS CONFIGURATION
+      // 1. SQUAD & QUALITY CONFIGURATIONS
       // ==========================================
+      const CASE_PRICE = 2.50;
+      const STORAGE_KEY = 'cs2_squad_case_economy_v1';
+
       const SQUAD_ITEMS = [
         {
           id: 'brett',
           name: 'Brett',
           monogram: 'BR',
-          rarity: 'Mil-Spec Grade',
+          rarity: 'Mil-Spec',
+          baseValue: 1.50,
           color: '#4b69ff',
           glow: 'rgba(75, 105, 255, 0.35)',
-          grad: 'linear-gradient(180deg, rgba(75,105,255,0.18) 0%, rgba(22,29,39,0.95) 82%)',
-          weight: 25,
-          count: 0
+          grad: 'linear-gradient(180deg, rgba(75,105,255,0.18) 0%, rgba(20,25,35,0.96) 82%)',
+          cs2Weight: 50,
+          customWeight: 25
         },
         {
           id: 'shane',
           name: 'Shane',
           monogram: 'SH',
           rarity: 'Restricted',
+          baseValue: 4.50,
           color: '#8847ff',
           glow: 'rgba(136, 71, 255, 0.35)',
-          grad: 'linear-gradient(180deg, rgba(136,71,255,0.18) 0%, rgba(22,29,39,0.95) 82%)',
-          weight: 25,
-          count: 0
+          grad: 'linear-gradient(180deg, rgba(136,71,255,0.18) 0%, rgba(20,25,35,0.96) 82%)',
+          cs2Weight: 28,
+          customWeight: 25
         },
         {
           id: 'adam',
           name: 'Adam',
           monogram: 'AD',
           rarity: 'Classified',
+          baseValue: 18.00,
           color: '#d32ce6',
-          glow: 'rgba(211, 44, 230, 0.35)',
-          grad: 'linear-gradient(180deg, rgba(211,44,230,0.18) 0%, rgba(22,29,39,0.95) 82%)',
-          weight: 25,
-          count: 0
+          glow: 'rgba(211, 44, 230, 0.38)',
+          grad: 'linear-gradient(180deg, rgba(211,44,230,0.20) 0%, rgba(20,25,35,0.96) 82%)',
+          cs2Weight: 15,
+          customWeight: 25
         },
         {
           id: 'omar',
           name: 'Omar',
           monogram: 'OM',
           rarity: 'Covert',
+          baseValue: 85.00,
           color: '#eb4b4b',
-          glow: 'rgba(235, 75, 75, 0.38)',
-          grad: 'linear-gradient(180deg, rgba(235,75,75,0.20) 0%, rgba(22,29,39,0.95) 82%)',
-          weight: 25,
-          count: 0
+          accentGold: '#f5c542',
+          glow: 'rgba(235, 75, 75, 0.42)',
+          grad: 'linear-gradient(180deg, rgba(235,75,75,0.24) 0%, rgba(245,197,66,0.08) 45%, rgba(20,25,35,0.97) 85%)',
+          cs2Weight: 7,
+          customWeight: 25
         }
       ];
 
-      // CS2 Exterior Wear Tiers
-      const WEAR_TIERS = [
-        { name: 'Factory New', min: 0.0001, max: 0.0699 },
-        { name: 'Minimal Wear', min: 0.0700, max: 0.1499 },
-        { name: 'Field-Tested', min: 0.1500, max: 0.3799 },
-        { name: 'Well-Worn', min: 0.3800, max: 0.4499 },
-        { name: 'Battle-Scarred', min: 0.4500, max: 0.9999 }
+      const QUALITIES = [
+        { code: 'FN', name: 'Factory New', min: 0.0000, max: 0.0700, mult: 3.2, weight: 8, badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' },
+        { code: 'MW', name: 'Minimal Wear', min: 0.0700, max: 0.1500, mult: 1.9, weight: 16, badgeClass: 'bg-lime-500/20 text-lime-300 border-lime-500/40' },
+        { code: 'FT', name: 'Field-Tested', min: 0.1500, max: 0.3800, mult: 1.0, weight: 38, badgeClass: 'bg-yellow-500/20 text-yellow-300 border-yellow-500/40' },
+        { code: 'WW', name: 'Well-Worn', min: 0.3800, max: 0.4500, mult: 0.65, weight: 20, badgeClass: 'bg-orange-500/20 text-orange-300 border-orange-500/40' },
+        { code: 'BS', name: 'Battle-Scarred', min: 0.4500, max: 1.0000, mult: 0.40, weight: 18, badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-500/40' }
       ];
 
       // ==========================================
-      // 2. APPLICATION STATE
+      // 2. APPLICATION STATE & PERSISTENCE
       // ==========================================
+      let state = {
+        wallet: 100.00,
+        totalSpent: 0,
+        totalEarned: 0,
+        freePlay: false,
+        oddsMode: 'equal', // 'equal' | 'cs2' | 'custom'
+        counts: { brett: 0, shane: 0, adam: 0, omar: 0 },
+        totalOpened: 0,
+        inventory: [], // kept items
+        history: []    // all unboxed items (with status: 'IN INVENTORY' | 'SOLD')
+      };
+
       let isSpinning = false;
       let isMuted = false;
-      let customWeightsMode = false;
-      let history = [];
-      let totalOpened = 0;
+      let activeTab = 'inventory';
+      let currentPendingDrop = null;
 
-      // Roulette layout constants
-      const TOTAL_CARDS = 66;
-      const WIN_INDEX = 52;
+      const TOTAL_CARDS = 70;
+      const WIN_INDEX = 55;
       const CARD_GAP = 8;
 
       function getCardWidth() {
-        return window.innerWidth < 640 ? 132 : 164;
+        return window.innerWidth < 640 ? 134 : 166;
+      }
+
+      function formatMoney(num) {
+        return '$' + Number(num).toFixed(2);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            ...state,
+            customWeights: SQUAD_ITEMS.map(i => i.customWeight)
+          }));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (typeof parsed.wallet === 'number') state.wallet = parsed.wallet;
+          if (typeof parsed.totalSpent === 'number') state.totalSpent = parsed.totalSpent;
+          if (typeof parsed.totalEarned === 'number') state.totalEarned = parsed.totalEarned;
+          if (typeof parsed.freePlay === 'boolean') state.freePlay = parsed.freePlay;
+          if (parsed.oddsMode) state.oddsMode = parsed.oddsMode;
+          if (parsed.counts) state.counts = { ...state.counts, ...parsed.counts };
+          if (typeof parsed.totalOpened === 'number') state.totalOpened = parsed.totalOpened;
+          if (Array.isArray(parsed.inventory)) state.inventory = parsed.inventory;
+          if (Array.isArray(parsed.history)) state.history = parsed.history;
+          if (Array.isArray(parsed.customWeights)) {
+            parsed.customWeights.forEach((w, idx) => {
+              if (SQUAD_ITEMS[idx] && typeof w === 'number') SQUAD_ITEMS[idx].customWeight = w;
+            });
+          }
+        } catch (e) {}
       }
 
       // ==========================================
@@ -506,137 +706,157 @@
       function ensureAudio() {
         if (!audioCtx) {
           const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (AudioContextClass) {
-            audioCtx = new AudioContextClass();
-          }
+          if (AudioContextClass) audioCtx = new AudioContextClass();
         }
         if (audioCtx && audioCtx.state === 'suspended') {
           audioCtx.resume().catch(() => {});
         }
       }
 
-      // Metallic case unlock latch click
       function playUnlockSound() {
         if (isMuted) return;
         ensureAudio();
         if (!audioCtx) return;
-
         const now = audioCtx.currentTime;
 
-        // Metallic ping
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.setValueAtTime(540, now);
         osc.frequency.exponentialRampToValueAtTime(140, now + 0.09);
-
         gain.gain.setValueAtTime(0.22, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(now);
         osc.stop(now + 0.11);
 
-        // Crisp latch snap (second click)
         const osc2 = audioCtx.createOscillator();
         const gain2 = audioCtx.createGain();
         osc2.type = 'square';
-        osc2.frequency.setValueAtTime(1100, now + 0.045);
-        osc2.frequency.exponentialRampToValueAtTime(320, now + 0.09);
-
+        osc2.frequency.setValueAtTime(1150, now + 0.045);
+        osc2.frequency.exponentialRampToValueAtTime(310, now + 0.09);
         gain2.gain.setValueAtTime(0.1, now + 0.045);
         gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
-
         osc2.connect(gain2);
         gain2.connect(audioCtx.destination);
         osc2.start(now + 0.045);
         osc2.stop(now + 0.1);
       }
 
-      // Crisp roulette tile tick sound
       function playTickSound() {
         if (isMuted) return;
         ensureAudio();
         if (!audioCtx) return;
-
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(920, now);
-        osc.frequency.exponentialRampToValueAtTime(240, now + 0.026);
-
-        gain.gain.setValueAtTime(0.16, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
-
+        osc.frequency.exponentialRampToValueAtTime(240, now + 0.024);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.026);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start(now);
-        osc.stop(now + 0.03);
+        osc.stop(now + 0.028);
       }
 
-      // Dramatic CS2 reveal chord/chime
-      function playRevealSound(itemIndex) {
+      function playRevealSound(itemIndex, isStatTrak) {
         if (isMuted) return;
         ensureAudio();
         if (!audioCtx) return;
-
         const now = audioCtx.currentTime;
-        // Slightly richer/higher chord for higher rarity tiers
         const chords = [
-          [261.63, 329.63, 392.00, 523.25], // Brett (C Major)
-          [293.66, 369.99, 440.00, 587.33], // Shane (D Major)
-          [329.63, 415.30, 493.88, 659.25], // Adam (E Major)
-          [349.23, 440.00, 523.25, 698.46, 880.00] // Omar (F Major + high octave)
+          [261.63, 329.63, 392.00, 523.25],
+          [293.66, 369.99, 440.00, 587.33],
+          [329.63, 415.30, 493.88, 659.25, 830.61],
+          [349.23, 440.00, 523.25, 698.46, 880.00, 1046.50]
         ];
         const freqs = chords[itemIndex] || chords[0];
 
         freqs.forEach((freq, i) => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
-
-          osc.type = i === 0 ? 'sawtooth' : 'triangle';
-          osc.frequency.setValueAtTime(freq, now + i * 0.035);
+          osc.type = (i === 0 || itemIndex >= 2) ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.032);
 
           const filter = audioCtx.createBiquadFilter();
           filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(2400, now);
-          filter.frequency.exponentialRampToValueAtTime(600, now + 1.4);
+          filter.frequency.setValueAtTime(itemIndex >= 2 || isStatTrak ? 3200 : 2200, now);
+          filter.frequency.exponentialRampToValueAtTime(600, now + 1.5);
 
-          gain.gain.setValueAtTime(0.001, now + i * 0.035);
-          gain.gain.linearRampToValueAtTime(0.11 / (i * 0.25 + 1), now + i * 0.035 + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.5);
+          gain.gain.setValueAtTime(0.001, now + i * 0.032);
+          gain.gain.linearRampToValueAtTime(0.1 / (i * 0.22 + 1), now + i * 0.032 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.6);
 
           osc.connect(filter);
           filter.connect(gain);
           gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.032);
+          osc.stop(now + 1.65);
+        });
+      }
 
-          osc.start(now + i * 0.035);
-          osc.stop(now + 1.55);
+      // Cash-register / coin chime when selling
+      function playCashSound() {
+        if (isMuted) return;
+        ensureAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const notes = [1318.51, 1760.00, 2637.02]; // E6 -> A6 -> E7 crisp coin chime
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.055);
+          gain.gain.setValueAtTime(0.001, now + i * 0.055);
+          gain.gain.linearRampToValueAtTime(0.16, now + i * 0.055 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.055 + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.055);
+          osc.stop(now + i * 0.055 + 0.38);
         });
       }
 
       // ==========================================
       // 4. DOM ELEMENTS
       // ==========================================
+      const floatingCashContainer = document.getElementById('floatingCashContainer');
+      const walletBalanceDisplay = document.getElementById('walletBalanceDisplay');
+      const inventoryValueDisplay = document.getElementById('inventoryValueDisplay');
+      const netProfitDisplay = document.getElementById('netProfitDisplay');
+      const refillBtn = document.getElementById('refillBtn');
+      const paidModeBtn = document.getElementById('paidModeBtn');
+      const freeModeBtn = document.getElementById('freeModeBtn');
+      const fastSpinToggle = document.getElementById('fastSpinToggle');
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundIconOn = document.getElementById('soundIconOn');
+      const soundIconOff = document.getElementById('soundIconOff');
+      const soundLabel = document.getElementById('soundLabel');
+      const resetStatsBtn = document.getElementById('resetStatsBtn');
+
       const rouletteViewport = document.getElementById('rouletteViewport');
       const rouletteTrack = document.getElementById('rouletteTrack');
       const centerIndicator = document.getElementById('centerIndicator');
       const unlockBtn = document.getElementById('unlockBtn');
       const unlockBtnText = document.getElementById('unlockBtnText');
-      const fastSpinToggle = document.getElementById('fastSpinToggle');
-      const oddsModeBtn = document.getElementById('oddsModeBtn');
-      const oddsModeLabel = document.getElementById('oddsModeLabel');
-      const soundToggleBtn = document.getElementById('soundToggleBtn');
-      const soundIconOn = document.getElementById('soundIconOn');
-      const soundIconOff = document.getElementById('soundIconOff');
-      const soundLabel = document.getElementById('soundLabel');
+      const spinStatusMsg = document.getElementById('spinStatusMsg');
+
       const containerItemsGrid = document.getElementById('containerItemsGrid');
       const totalOpenedBadge = document.getElementById('totalOpenedBadge');
-      const historyFeed = document.getElementById('historyFeed');
-      const resetHistoryBtn = document.getElementById('resetHistoryBtn');
+      const oddsPresetBtns = document.querySelectorAll('.odds-preset-btn');
+
+      const tabInventoryBtn = document.getElementById('tabInventoryBtn');
+      const tabHistoryBtn = document.getElementById('tabHistoryBtn');
+      const invCountTab = document.getElementById('invCountTab');
+      const histCountTab = document.getElementById('histCountTab');
+      const inventoryControls = document.getElementById('inventoryControls');
+      const inventorySortSelect = document.getElementById('inventorySortSelect');
+      const sellAllBtn = document.getElementById('sellAllBtn');
+      const inventoryPanel = document.getElementById('inventoryPanel');
+      const historyPanel = document.getElementById('historyPanel');
 
       // Modal DOM
       const winnerModal = document.getElementById('winnerModal');
@@ -645,58 +865,159 @@
       const modalParticles = document.getElementById('modalParticles');
       const modalTopBar = document.getElementById('modalTopBar');
       const modalRarityBadge = document.getElementById('modalRarityBadge');
+      const modalQualityBadge = document.getElementById('modalQualityBadge');
       const modalStatTrakBadge = document.getElementById('modalStatTrakBadge');
       const modalEmblemBox = document.getElementById('modalEmblemBox');
       const modalEmblemGlow = document.getElementById('modalEmblemGlow');
       const modalMonogram = document.getElementById('modalMonogram');
       const modalWinnerName = document.getElementById('modalWinnerName');
-      const modalWear = document.getElementById('modalWear');
+      const modalMarketValue = document.getElementById('modalMarketValue');
+      const modalPriceBreakdown = document.getElementById('modalPriceBreakdown');
+      const modalLowFloatBadge = document.getElementById('modalLowFloatBadge');
       const modalFloat = document.getElementById('modalFloat');
-      const modalCloseBtn = document.getElementById('modalCloseBtn');
-      const modalOpenAnotherBtn = document.getElementById('modalOpenAnotherBtn');
+      const modalFloatPin = document.getElementById('modalFloatPin');
+      const modalSellBtn = document.getElementById('modalSellBtn');
+      const modalKeepBtn = document.getElementById('modalKeepBtn');
+      const modalSellAndSpinBtn = document.getElementById('modalSellAndSpinBtn');
+      const modalKeepAndSpinBtn = document.getElementById('modalKeepAndSpinBtn');
 
       // ==========================================
-      // 5. PROBABILITY & WEIGHT HELPERS
+      // 5. PROBABILITY & DROP GENERATION
       // ==========================================
       function getEffectiveWeights() {
-        if (!customWeightsMode) {
-          return SQUAD_ITEMS.map(() => 25);
-        }
-        const sum = SQUAD_ITEMS.reduce((acc, item) => acc + item.weight, 0);
-        if (sum <= 0) {
-          return SQUAD_ITEMS.map(() => 25);
-        }
-        return SQUAD_ITEMS.map(item => (item.weight / sum) * 100);
+        if (state.oddsMode === 'equal') return SQUAD_ITEMS.map(() => 25);
+        if (state.oddsMode === 'cs2') return SQUAD_ITEMS.map(i => i.cs2Weight);
+        const sum = SQUAD_ITEMS.reduce((acc, i) => acc + i.customWeight, 0);
+        if (sum <= 0) return SQUAD_ITEMS.map(() => 25);
+        return SQUAD_ITEMS.map(i => (i.customWeight / sum) * 100);
       }
 
       function pickWeightedItem() {
         const pcts = getEffectiveWeights();
         const r = Math.random() * 100;
-        let cumulative = 0;
+        let cum = 0;
         for (let i = 0; i < SQUAD_ITEMS.length; i++) {
-          cumulative += pcts[i];
-          if (r <= cumulative) return SQUAD_ITEMS[i];
+          cum += pcts[i];
+          if (r <= cum) return SQUAD_ITEMS[i];
         }
         return SQUAD_ITEMS[SQUAD_ITEMS.length - 1];
       }
 
+      function pickWeightedQuality() {
+        const r = Math.random() * 100;
+        let cum = 0;
+        for (const q of QUALITIES) {
+          cum += q.weight;
+          if (r <= cum) return q;
+        }
+        return QUALITIES[2]; // FT fallback
+      }
+
+      function generateDrop(item) {
+        const quality = pickWeightedQuality();
+        const floatNum = quality.min + Math.random() * (quality.max - quality.min);
+        const statTrak = Math.random() < 0.12; // ~12% chance
+        const lowFloatBonus = floatNum < 0.01; // Ultra-clean FN bonus
+
+        const rawValue = item.baseValue * quality.mult * (statTrak ? 2.5 : 1) * (lowFloatBonus ? 1.25 : 1);
+        const value = Math.round(rawValue * 100) / 100;
+
+        let breakdownParts = [`Base ${formatMoney(item.baseValue)}`, `${quality.code} ${quality.mult}x`];
+        if (statTrak) breakdownParts.push('StatTrak™ 2.5x');
+        if (lowFloatBonus) breakdownParts.push('Low-Float 1.25x');
+
+        return {
+          uid: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+          itemId: item.id,
+          name: item.name,
+          monogram: item.monogram,
+          rarity: item.rarity,
+          color: item.color,
+          glow: item.glow,
+          grad: item.grad,
+          baseValue: item.baseValue,
+          qualityCode: quality.code,
+          qualityName: quality.name,
+          qualityBadgeClass: quality.badgeClass,
+          qualityMult: quality.mult,
+          floatNum: floatNum,
+          floatStr: floatNum.toFixed(9),
+          statTrak: statTrak,
+          lowFloatBonus: lowFloatBonus,
+          value: value,
+          breakdown: breakdownParts.join(' × '),
+          status: 'PENDING',
+          timestamp: Date.now()
+        };
+      }
+
       // ==========================================
-      // 6. RENDER ROULETTE TRACK
+      // 6. FLOATING CASH VISUAL EFFECT
+      // ==========================================
+      function spawnFloatingCash(text, isPositive = true) {
+        const el = document.createElement('div');
+        el.className = `cash-float-anim font-mono text-2xl sm:text-3xl font-extrabold drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)] whitespace-nowrap ${
+          isPositive ? 'text-emerald-400' : 'text-rose-400'
+        }`;
+        el.textContent = text;
+        floatingCashContainer.appendChild(el);
+        setTimeout(() => el.remove(), 1300);
+      }
+
+      // ==========================================
+      // 7. RENDER ECONOMY HEADER & CONTROLS
+      // ==========================================
+      function renderEconomyHeader() {
+        const invValue = state.inventory.reduce((sum, d) => sum + d.value, 0);
+        const netProfit = (state.totalEarned + invValue) - state.totalSpent;
+
+        walletBalanceDisplay.textContent = formatMoney(state.wallet);
+        inventoryValueDisplay.textContent = formatMoney(invValue);
+
+        const profitSign = netProfit > 0.004 ? '+' : (netProfit < -0.004 ? '-' : '');
+        netProfitDisplay.textContent = `${profitSign}${formatMoney(Math.abs(netProfit))}`;
+        netProfitDisplay.className = `font-mono text-lg sm:text-xl font-bold ${
+          netProfit > 0.004 ? 'text-emerald-400' : (netProfit < -0.004 ? 'text-rose-400' : 'text-slate-300')
+        }`;
+
+        // Paid vs Free mode toggle styling
+        if (state.freePlay) {
+          freeModeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-sky-500/20 text-sky-300 border border-sky-500/40';
+          paidModeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent';
+        } else {
+          paidModeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-cs-gold/20 text-cs-gold border border-cs-gold/40';
+          freeModeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent';
+        }
+
+        if (!isSpinning) {
+          unlockBtnText.textContent = state.freePlay ? 'UNLOCK CONTAINER (FREE)' : `UNLOCK CONTAINER (${formatMoney(CASE_PRICE)})`;
+        }
+      }
+
+      // ==========================================
+      // 8. RENDER ROULETTE TRACK
       // ==========================================
       function createRouletteCardHTML(item, cardWidth) {
+        const isOmar = item.id === 'omar';
         return `
           <div
-            class="shrink-0 h-[148px] sm:h-[168px] rounded-xl border border-white/10 relative overflow-hidden flex flex-col justify-between select-none cs-card-sheen shadow-lg"
+            class="shrink-0 h-[148px] sm:h-[168px] rounded-xl border ${isOmar ? 'border-cs-gold/45' : 'border-white/10'} relative overflow-hidden flex flex-col justify-between select-none cs-card-sheen shadow-lg"
             style="width: ${cardWidth}px; margin-right: ${CARD_GAP}px; background-image: ${item.grad};"
           >
-            <!-- Top Subtle Rarity Glow -->
-            <div class="w-full h-1 opacity-75" style="background-color: ${item.color};"></div>
+            <div class="w-full h-1 opacity-80" style="background-color: ${isOmar ? '#f5c542' : item.color};"></div>
+
+            <!-- Base Value Tag -->
+            <div class="px-2.5 pt-1.5 flex justify-end">
+              <span class="px-1.5 py-0.5 rounded bg-black/45 border border-white/10 font-mono text-[10px] font-semibold text-emerald-300">
+                ${formatMoney(item.baseValue)}
+              </span>
+            </div>
 
             <!-- Center Emblem Monogram -->
-            <div class="flex-1 flex flex-col items-center justify-center px-2">
+            <div class="flex-1 flex flex-col items-center justify-center px-2 -mt-2">
               <div
-                class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl flex items-center justify-center border border-white/15 shadow-inner relative"
-                style="background: radial-gradient(circle, ${item.glow} 0%, rgba(15,20,28,0.85) 100%);"
+                class="w-13 h-13 sm:w-15 sm:h-15 w-14 h-14 rounded-xl flex items-center justify-center border ${isOmar ? 'border-cs-gold/40' : 'border-white/15'} shadow-inner"
+                style="background: radial-gradient(circle, ${item.glow} 0%, rgba(13,17,23,0.88) 100%);"
               >
                 <span class="font-display text-2xl sm:text-3xl font-bold tracking-wider text-white drop-shadow">
                   ${item.monogram}
@@ -705,13 +1026,13 @@
             </div>
 
             <!-- Bottom Name & Rarity Strip -->
-            <div class="px-3 py-2 bg-black/50 border-t border-white/5 flex items-center justify-between">
+            <div class="px-3 py-1.5 bg-black/55 border-t border-white/5 flex items-center justify-between">
               <span class="font-display text-base sm:text-lg font-bold uppercase tracking-wider text-white truncate">
                 ${item.name}
               </span>
               <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${item.color}; box-shadow: 0 0 8px ${item.color};"></span>
             </div>
-            <div class="w-full h-1.5" style="background-color: ${item.color}; box-shadow: 0 -2px 10px ${item.glow};"></div>
+            <div class="w-full h-1.5" style="background: ${isOmar ? 'linear-gradient(90deg, #eb4b4b, #f5c542, #eb4b4b)' : item.color}; box-shadow: 0 -2px 10px ${item.glow};"></div>
           </div>
         `;
       }
@@ -720,63 +1041,78 @@
         const cardWidth = getCardWidth();
         let html = '';
         for (let i = 0; i < 24; i++) {
-          const item = SQUAD_ITEMS[i % SQUAD_ITEMS.length];
-          html += createRouletteCardHTML(item, cardWidth);
+          html += createRouletteCardHTML(SQUAD_ITEMS[i % SQUAD_ITEMS.length], cardWidth);
         }
         rouletteTrack.innerHTML = html;
         rouletteTrack.style.transform = 'translate3d(0px, 0px, 0px)';
       }
 
       // ==========================================
-      // 7. RENDER CONTAINER ITEMS GRID
+      // 9. RENDER CONTAINER ITEMS & ODDS CONTROLS
       // ==========================================
       function renderContainerGrid() {
         const pcts = getEffectiveWeights();
-        totalOpenedBadge.textContent = `Total Unboxed: ${totalOpened}`;
+        totalOpenedBadge.textContent = `${state.totalOpened} Opened`;
+
+        // Update Odds Preset Buttons
+        oddsPresetBtns.forEach(btn => {
+          const active = btn.dataset.odds === state.oddsMode;
+          btn.className = `odds-preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+            active
+              ? 'bg-cs-gold/20 text-cs-gold border border-cs-gold/45'
+              : 'text-slate-400 hover:text-slate-200 border border-transparent'
+          }`;
+        });
 
         containerItemsGrid.innerHTML = SQUAD_ITEMS.map((item, idx) => {
           const pctStr = pcts[idx].toFixed(1).replace(/\.0$/, '');
+          const minPrice = item.baseValue * 0.40;
+          const maxPrice = item.baseValue * 3.2 * 2.5 * 1.25; // FN StatTrak™ + Low-Float
+          const isOmar = item.id === 'omar';
+
           return `
-            <div
-              class="rounded-xl bg-cs-panel border border-cs-border hover:border-slate-500/80 transition-all overflow-hidden flex flex-col justify-between shadow-md relative group"
-            >
-              <!-- Card Body -->
+            <div class="rounded-xl bg-cs-panel border ${isOmar ? 'border-cs-gold/35' : 'border-cs-border'} hover:border-slate-500/80 transition-all overflow-hidden flex flex-col justify-between shadow-md">
               <div class="p-4 flex flex-col gap-3" style="background: ${item.grad};">
                 <div class="flex items-start justify-between gap-2">
-                  <!-- Monogram Badge -->
                   <div
-                    class="w-12 h-12 rounded-xl flex items-center justify-center border border-white/15 font-display text-xl font-bold text-white shadow-md"
-                    style="background: radial-gradient(circle, ${item.glow} 0%, rgba(15,20,28,0.9) 100%);"
+                    class="w-12 h-12 rounded-xl flex items-center justify-center border ${isOmar ? 'border-cs-gold/45' : 'border-white/15'} font-display text-xl font-bold text-white shadow-md"
+                    style="background: radial-gradient(circle, ${item.glow} 0%, rgba(13,17,23,0.9) 100%);"
                   >
                     ${item.monogram}
                   </div>
-                  <!-- Odds Pill -->
-                  <span class="px-2.5 py-1 rounded-lg bg-black/40 border border-white/10 text-xs font-mono font-semibold text-slate-200">
-                    ${pctStr}%
-                  </span>
+                  <div class="flex flex-col items-end gap-1">
+                    <span class="px-2 py-0.5 rounded-md bg-black/45 border border-white/10 text-xs font-mono font-semibold text-slate-200">
+                      ${pctStr}%
+                    </span>
+                    <span class="text-[11px] font-mono font-bold text-emerald-400">
+                      Base ${formatMoney(item.baseValue)}
+                    </span>
+                  </div>
                 </div>
 
                 <div>
                   <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: ${item.color};">
                     ${item.rarity}
                   </div>
-                  <div class="font-display text-2xl font-bold uppercase tracking-wider text-white">
+                  <div class="font-display text-2xl font-bold uppercase tracking-wider text-white leading-tight">
                     ${item.name}
+                  </div>
+                  <div class="text-[11px] font-mono text-slate-400 mt-1">
+                    Range: ${formatMoney(minPrice)} – <span class="text-cs-gold">${formatMoney(maxPrice)}</span>
                   </div>
                 </div>
 
-                <!-- Custom Weight Slider (only visible in Custom Weights mode) -->
-                ${customWeightsMode ? `
+                ${state.oddsMode === 'custom' ? `
                   <div class="pt-2 border-t border-white/10 flex flex-col gap-1.5">
                     <div class="flex items-center justify-between text-[11px] text-slate-300">
                       <span>Weight</span>
-                      <span class="font-mono font-semibold">${item.weight}</span>
+                      <span class="font-mono font-semibold">${item.customWeight}</span>
                     </div>
                     <input
                       type="range"
                       min="0"
                       max="100"
-                      value="${item.weight}"
+                      value="${item.customWeight}"
                       data-item-idx="${idx}"
                       class="cs-slider w-full weight-slider"
                       style="--thumb-color: ${item.color};"
@@ -785,24 +1121,21 @@
                 ` : ''}
               </div>
 
-              <!-- Footer: Unboxed Counter -->
-              <div class="px-4 py-2.5 bg-[#121821] border-t border-white/5 flex items-center justify-between text-xs">
-                <span class="text-slate-400">Times Unboxed</span>
-                <span class="font-mono font-bold text-white">${item.count}</span>
+              <div class="px-4 py-2 bg-[#10151e] border-t border-white/5 flex items-center justify-between text-xs">
+                <span class="text-slate-400">Unboxed</span>
+                <span class="font-mono font-bold text-white">${state.counts[item.id] || 0}</span>
               </div>
-
-              <!-- Bottom Rarity Strip -->
-              <div class="h-1.5 w-full" style="background-color: ${item.color};"></div>
+              <div class="h-1.5 w-full" style="background: ${isOmar ? 'linear-gradient(90deg, #eb4b4b, #f5c542, #eb4b4b)' : item.color};"></div>
             </div>
           `;
         }).join('');
 
-        // Bind custom weight sliders if active
-        if (customWeightsMode) {
+        if (state.oddsMode === 'custom') {
           document.querySelectorAll('.weight-slider').forEach(slider => {
             slider.addEventListener('input', (e) => {
               const idx = Number(e.target.dataset.itemIdx);
-              SQUAD_ITEMS[idx].weight = Number(e.target.value);
+              SQUAD_ITEMS[idx].customWeight = Number(e.target.value);
+              saveState();
               renderContainerGrid();
             });
           });
@@ -810,40 +1143,243 @@
       }
 
       // ==========================================
-      // 8. RENDER HISTORY FEED
+      // 10. RENDER INVENTORY & HISTORY TABS
       // ==========================================
-      function renderHistory() {
-        if (history.length === 0) {
-          historyFeed.innerHTML = `<span class="text-xs text-slate-500 italic">No containers opened yet. Click "UNLOCK CONTAINER" to roll!</span>`;
-          return;
+      function renderTabs() {
+        invCountTab.textContent = state.inventory.length;
+        histCountTab.textContent = state.history.length;
+
+        const invTotal = state.inventory.reduce((s, i) => s + i.value, 0);
+        sellAllBtn.textContent = `Sell All (${formatMoney(invTotal)})`;
+        sellAllBtn.disabled = state.inventory.length === 0;
+
+        if (activeTab === 'inventory') {
+          tabInventoryBtn.className = 'px-4 py-2 rounded-xl font-display text-base font-bold uppercase tracking-wider transition-all cursor-pointer bg-cs-surface text-white border border-cs-gold/50';
+          tabHistoryBtn.className = 'px-4 py-2 rounded-xl font-display text-base font-bold uppercase tracking-wider transition-all cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent';
+          inventoryPanel.classList.remove('hidden');
+          inventoryPanel.classList.add('grid');
+          historyPanel.classList.add('hidden');
+          historyPanel.classList.remove('flex');
+          inventoryControls.classList.remove('hidden');
+          inventoryControls.classList.add('flex');
+        } else {
+          tabHistoryBtn.className = 'px-4 py-2 rounded-xl font-display text-base font-bold uppercase tracking-wider transition-all cursor-pointer bg-cs-surface text-white border border-cs-gold/50';
+          tabInventoryBtn.className = 'px-4 py-2 rounded-xl font-display text-base font-bold uppercase tracking-wider transition-all cursor-pointer text-slate-400 hover:text-slate-200 border border-transparent';
+          inventoryPanel.classList.add('hidden');
+          inventoryPanel.classList.remove('grid');
+          historyPanel.classList.remove('hidden');
+          historyPanel.classList.add('flex');
+          inventoryControls.classList.add('hidden');
+          inventoryControls.classList.remove('flex');
         }
 
-        historyFeed.innerHTML = history.map(entry => `
-          <div
-            class="shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#111720] border text-xs font-semibold shadow-sm"
-            style="border-color: ${entry.color}55;"
-          >
-            <span class="w-2 h-2 rounded-full" style="background-color: ${entry.color}; box-shadow: 0 0 6px ${entry.color};"></span>
-            <span class="font-display text-sm uppercase tracking-wider text-white">${entry.name}</span>
-            ${entry.statTrak ? `<span class="text-[10px] text-amber-400 font-bold">ST™</span>` : ''}
-          </div>
-        `).join('');
+        // Render Inventory Cards
+        if (state.inventory.length === 0) {
+          inventoryPanel.innerHTML = `
+            <div class="col-span-full py-10 text-center text-sm text-slate-500 italic">
+              Your inventory is empty. Unbox a container and click "Keep in Inventory" to store items here.
+            </div>
+          `;
+        } else {
+          const sorted = [...state.inventory];
+          if (inventorySortSelect.value === 'value_desc') {
+            sorted.sort((a, b) => b.value - a.value);
+          } else {
+            sorted.sort((a, b) => b.timestamp - a.timestamp);
+          }
+
+          inventoryPanel.innerHTML = sorted.map(drop => `
+            <div class="rounded-xl bg-[#10151e] border border-cs-border overflow-hidden flex flex-col justify-between shadow-md">
+              <div class="h-1 w-full" style="background-color: ${drop.color};"></div>
+              <div class="p-3.5 flex flex-col gap-2.5" style="background: ${drop.grad};">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase border ${drop.qualityBadgeClass}">
+                    ${drop.qualityCode}
+                  </span>
+                  ${drop.statTrak ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-[#cf6a32]/25 text-[#ff9357] border border-[#cf6a32]/50">StatTrak™</span>` : ''}
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-11 h-11 rounded-lg flex items-center justify-center border border-white/15 font-display text-lg font-bold text-white shrink-0"
+                    style="background: radial-gradient(circle, ${drop.glow} 0%, rgba(13,17,23,0.9) 100%);"
+                  >
+                    ${drop.monogram}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-display text-xl font-bold uppercase tracking-wider text-white truncate">
+                      ${drop.name}
+                    </div>
+                    <div class="font-mono text-[10px] text-slate-400 truncate">
+                      Float: ${drop.floatStr.slice(0, 7)}
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  data-sell-uid="${drop.uid}"
+                  class="sell-inv-btn w-full mt-1 py-2 px-3 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-300 font-mono text-xs font-bold transition-all cursor-pointer"
+                >
+                  Sell (${formatMoney(drop.value)})
+                </button>
+              </div>
+              <div class="h-1 w-full" style="background-color: ${drop.color};"></div>
+            </div>
+          `).join('');
+
+          document.querySelectorAll('.sell-inv-btn').forEach(btn => {
+            btn.addEventListener('click', () => sellInventoryItem(btn.dataset.sellUid));
+          });
+        }
+
+        // Render History Rows
+        if (state.history.length === 0) {
+          historyPanel.innerHTML = `
+            <div class="py-8 text-center text-sm text-slate-500 italic">
+              No unboxings yet. Click "UNLOCK CONTAINER" to start!
+            </div>
+          `;
+        } else {
+          historyPanel.innerHTML = state.history.map(drop => `
+            <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#10151e] border border-cs-border/80">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${drop.color}; box-shadow: 0 0 8px ${drop.color};"></span>
+                <span class="font-display text-base font-bold uppercase tracking-wider text-white">
+                  ${drop.statTrak ? `<span class="text-[#ff9357]">StatTrak™</span> ` : ''}${drop.name}
+                </span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${drop.qualityBadgeClass}">
+                  ${drop.qualityCode}
+                </span>
+                <span class="hidden sm:inline font-mono text-[11px] text-slate-500">
+                  (${drop.floatStr.slice(0, 7)})
+                </span>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-sm font-bold text-emerald-400">${formatMoney(drop.value)}</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
+                  drop.status === 'SOLD'
+                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                    : 'bg-sky-500/15 text-sky-300 border border-sky-500/30'
+                }">
+                  ${drop.status}
+                </span>
+              </div>
+            </div>
+          `).join('');
+        }
       }
 
       // ==========================================
-      // 9. CORE SPIN MECHANIC (requestAnimationFrame)
+      // 11. SELL / KEEP ECONOMY ACTIONS
+      // ==========================================
+      function sellPendingDrop(openAnotherAfter = false) {
+        if (!currentPendingDrop) return;
+        const drop = currentPendingDrop;
+        currentPendingDrop = null;
+
+        drop.status = 'SOLD';
+        state.wallet = Math.round((state.wallet + drop.value) * 100) / 100;
+        state.totalEarned = Math.round((state.totalEarned + drop.value) * 100) / 100;
+
+        state.history.unshift(drop);
+        if (state.history.length > 60) state.history.pop();
+
+        playCashSound();
+        spawnFloatingCash(`+${formatMoney(drop.value)}`, true);
+
+        saveState();
+        renderEconomyHeader();
+        renderTabs();
+        closeWinnerModal();
+
+        if (openAnotherAfter) startSpin();
+      }
+
+      function keepPendingDrop(openAnotherAfter = false) {
+        if (!currentPendingDrop) return;
+        const drop = currentPendingDrop;
+        currentPendingDrop = null;
+
+        drop.status = 'IN INVENTORY';
+        state.inventory.unshift(drop);
+        state.history.unshift(drop);
+        if (state.history.length > 60) state.history.pop();
+
+        saveState();
+        renderEconomyHeader();
+        renderTabs();
+        closeWinnerModal();
+
+        if (openAnotherAfter) startSpin();
+      }
+
+      function sellInventoryItem(uid) {
+        const idx = state.inventory.findIndex(i => i.uid === uid);
+        if (idx === -1) return;
+        const [drop] = state.inventory.splice(idx, 1);
+
+        state.wallet = Math.round((state.wallet + drop.value) * 100) / 100;
+        state.totalEarned = Math.round((state.totalEarned + drop.value) * 100) / 100;
+
+        const histItem = state.history.find(h => h.uid === uid);
+        if (histItem) histItem.status = 'SOLD';
+
+        playCashSound();
+        spawnFloatingCash(`+${formatMoney(drop.value)}`, true);
+
+        saveState();
+        renderEconomyHeader();
+        renderTabs();
+      }
+
+      function sellAllInventory() {
+        if (state.inventory.length === 0) return;
+        const totalVal = Math.round(state.inventory.reduce((s, i) => s + i.value, 0) * 100) / 100;
+
+        state.inventory.forEach(drop => {
+          const histItem = state.history.find(h => h.uid === drop.uid);
+          if (histItem) histItem.status = 'SOLD';
+        });
+        state.inventory = [];
+
+        state.wallet = Math.round((state.wallet + totalVal) * 100) / 100;
+        state.totalEarned = Math.round((state.totalEarned + totalVal) * 100) / 100;
+
+        playCashSound();
+        spawnFloatingCash(`+${formatMoney(totalVal)}`, true);
+
+        saveState();
+        renderEconomyHeader();
+        renderTabs();
+      }
+
+      // ==========================================
+      // 12. CORE SPIN MECHANIC
       // ==========================================
       function startSpin() {
         if (isSpinning) return;
+        spinStatusMsg.textContent = '';
+
+        // Check wallet balance in paid mode
+        if (!state.freePlay && state.wallet < CASE_PRICE) {
+          spinStatusMsg.textContent = 'Insufficient funds! Click "+$100" to refill or switch to Free Play.';
+          return;
+        }
+
+        // Deduct case cost
+        if (!state.freePlay) {
+          state.wallet = Math.round((state.wallet - CASE_PRICE) * 100) / 100;
+          state.totalSpent = Math.round((state.totalSpent + CASE_PRICE) * 100) / 100;
+          saveState();
+          renderEconomyHeader();
+        }
+
         isSpinning = true;
-
-        // Close modal if open
         closeWinnerModal();
-
-        // Play metallic unlock click
         playUnlockSound();
 
-        // Update UI button state
         unlockBtn.disabled = true;
         unlockBtnText.textContent = 'UNLOCKING...';
 
@@ -851,10 +1387,8 @@
         const stride = cardWidth + CARD_GAP;
         const viewportWidth = rouletteViewport.clientWidth;
 
-        // Pick winning item based on current weights
         const winner = pickWeightedItem();
 
-        // Build roulette strip of TOTAL_CARDS
         let trackHTML = '';
         for (let i = 0; i < TOTAL_CARDS; i++) {
           const item = (i === WIN_INDEX) ? winner : pickWeightedItem();
@@ -862,48 +1396,37 @@
         }
         rouletteTrack.innerHTML = trackHTML;
 
-        // Calculate target translateX with authentic CS2 landing jitter (±40% of card width)
         const maxJitter = cardWidth * 0.40;
         const jitter = (Math.random() * 2 - 1) * maxJitter;
-
-        // Center of winning card relative to track start
         const winCardCenter = WIN_INDEX * stride + cardWidth / 2;
         const targetX = -(winCardCenter - viewportWidth / 2 + jitter);
 
-        const duration = fastSpinToggle.checked ? 1800 : 5500;
+        const duration = fastSpinToggle.checked ? 1700 : 5200;
         const startTime = performance.now();
         let lastTickIndex = -1;
 
         function animate(now) {
           const elapsed = now - startTime;
           const t = Math.min(elapsed / duration, 1);
-
-          // Strong CS2-style ease-out deceleration curve
           const ease = 1 - Math.pow(1 - t, 4.4);
           const currentX = targetX * ease;
 
           rouletteTrack.style.transform = `translate3d(${currentX}px, 0px, 0px)`;
 
-          // Detect tile border crossing the center indicator line
           const centerPosInTrack = Math.abs(currentX) + viewportWidth / 2;
           const currentIndex = Math.floor(centerPosInTrack / stride);
 
           if (currentIndex !== lastTickIndex && t < 0.995) {
             lastTickIndex = currentIndex;
             playTickSound();
-
-            // Subtle visual pulse on center line
             centerIndicator.classList.add('tick-pulse');
-            setTimeout(() => centerIndicator.classList.remove('tick-pulse'), 55);
+            setTimeout(() => centerIndicator.classList.remove('tick-pulse'), 50);
           }
 
           if (t < 1) {
             requestAnimationFrame(animate);
           } else {
-            // Spin finished: brief dramatic pause (0.4s) before reveal modal
-            setTimeout(() => {
-              onSpinComplete(winner);
-            }, 400);
+            setTimeout(() => onSpinComplete(winner), 380);
           }
         }
 
@@ -911,82 +1434,72 @@
       }
 
       function onSpinComplete(winner) {
-        // Update stats
-        winner.count += 1;
-        totalOpened += 1;
+        state.counts[winner.id] = (state.counts[winner.id] || 0) + 1;
+        state.totalOpened += 1;
 
-        // Generate CS2 flavor metadata
-        const wearTier = WEAR_TIERS[Math.floor(Math.random() * WEAR_TIERS.length)];
-        const floatVal = (wearTier.min + Math.random() * (wearTier.max - wearTier.min)).toFixed(5);
-        const isStatTrak = Math.random() < 0.15; // 15% chance for fun StatTrak™ tag
+        const drop = generateDrop(winner);
+        currentPendingDrop = drop;
 
-        // Add to history (keep latest 30)
-        history.unshift({
-          name: winner.name,
-          color: winner.color,
-          statTrak: isStatTrak
-        });
-        if (history.length > 30) history.pop();
-
-        // Update UI
+        saveState();
         renderContainerGrid();
-        renderHistory();
 
-        // Play reveal chord
         const itemIdx = SQUAD_ITEMS.findIndex(i => i.id === winner.id);
-        playRevealSound(itemIdx);
+        playRevealSound(itemIdx, drop.statTrak);
 
-        // Show winner showcase modal
-        showWinnerModal(winner, wearTier.name, floatVal, isStatTrak);
+        showWinnerModal(drop);
 
-        // Re-enable button
         isSpinning = false;
         unlockBtn.disabled = false;
-        unlockBtnText.textContent = 'UNLOCK CONTAINER';
+        renderEconomyHeader();
       }
 
       // ==========================================
-      // 10. WINNER SHOWCASE MODAL
+      // 13. WINNER SHOWCASE MODAL
       // ==========================================
-      function showWinnerModal(item, wearName, floatVal, isStatTrak) {
-        modalSpotlight.style.setProperty('--winner-glow', item.glow);
-        modalTopBar.style.backgroundColor = item.color;
-        modalRarityBadge.textContent = item.rarity;
-        modalRarityBadge.style.backgroundColor = item.color;
+      function showWinnerModal(drop) {
+        modalSpotlight.style.setProperty('--winner-glow', drop.glow);
+        modalTopBar.style.backgroundColor = drop.color;
+        modalRarityBadge.textContent = drop.rarity;
+        modalRarityBadge.style.backgroundColor = drop.color;
 
-        if (isStatTrak) {
-          modalStatTrakBadge.classList.remove('hidden');
-        } else {
-          modalStatTrakBadge.classList.add('hidden');
-        }
+        modalQualityBadge.textContent = `${drop.qualityName} (${drop.qualityCode})`;
+        modalQualityBadge.className = `px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider border ${drop.qualityBadgeClass}`;
 
-        modalEmblemBox.style.background = item.grad;
-        modalEmblemGlow.style.backgroundColor = item.color;
-        modalMonogram.textContent = item.monogram;
-        modalWinnerName.textContent = item.name;
-        modalWear.textContent = wearName;
-        modalFloat.textContent = floatVal;
+        modalStatTrakBadge.classList.toggle('hidden', !drop.statTrak);
+        modalLowFloatBadge.classList.toggle('hidden', !drop.lowFloatBonus);
 
-        // Generate subtle floating particles matching rarity color
+        modalEmblemBox.style.background = drop.grad;
+        modalEmblemGlow.style.backgroundColor = drop.color;
+        modalMonogram.textContent = drop.monogram;
+        modalWinnerName.textContent = `${drop.statTrak ? 'StatTrak™ ' : ''}${drop.name}`;
+
+        modalMarketValue.textContent = formatMoney(drop.value);
+        modalPriceBreakdown.textContent = drop.breakdown;
+
+        modalFloat.textContent = drop.floatStr;
+        modalFloatPin.style.left = `${Math.min(Math.max(drop.floatNum * 100, 1.5), 98.5)}%`;
+
+        modalSellBtn.textContent = `SELL FOR ${formatMoney(drop.value)}`;
+
+        // Floating Particles
         modalParticles.innerHTML = '';
-        for (let i = 0; i < 22; i++) {
+        for (let i = 0; i < 24; i++) {
           const p = document.createElement('div');
           p.className = 'particle';
           const size = 3 + Math.random() * 5;
           p.style.width = `${size}px`;
           p.style.height = `${size}px`;
-          p.style.left = `${15 + Math.random() * 70}%`;
+          p.style.left = `${12 + Math.random() * 76}%`;
           p.style.bottom = `${10 + Math.random() * 40}%`;
-          p.style.backgroundColor = item.color;
-          p.style.boxShadow = `0 0 10px ${item.color}`;
-          p.style.setProperty('--dur', `${2.2 + Math.random() * 2.5}s`);
-          p.style.setProperty('--delay', `${Math.random() * 1.5}s`);
+          p.style.backgroundColor = drop.color;
+          p.style.boxShadow = `0 0 10px ${drop.color}`;
+          p.style.setProperty('--dur', `${2.2 + Math.random() * 2.4}s`);
+          p.style.setProperty('--delay', `${Math.random() * 1.4}s`);
           modalParticles.appendChild(p);
         }
 
-        // Trigger pop animation
         modalContent.classList.remove('animate-modal-pop');
-        void modalContent.offsetWidth; // reflow
+        void modalContent.offsetWidth;
         modalContent.classList.add('animate-modal-pop');
 
         winnerModal.classList.remove('hidden');
@@ -999,27 +1512,32 @@
       }
 
       // ==========================================
-      // 11. EVENT LISTENERS
+      // 14. EVENT LISTENERS
       // ==========================================
       unlockBtn.addEventListener('click', startSpin);
 
-      modalCloseBtn.addEventListener('click', closeWinnerModal);
-      modalOpenAnotherBtn.addEventListener('click', startSpin);
-
-      // Close modal on backdrop click
-      winnerModal.addEventListener('click', (e) => {
-        if (e.target === winnerModal) closeWinnerModal();
+      refillBtn.addEventListener('click', () => {
+        state.wallet = Math.round((state.wallet + 100) * 100) / 100;
+        spinStatusMsg.textContent = '';
+        playCashSound();
+        spawnFloatingCash('+$100.00', true);
+        saveState();
+        renderEconomyHeader();
       });
 
-      // Toggle Odds Mode
-      oddsModeBtn.addEventListener('click', () => {
-        customWeightsMode = !customWeightsMode;
-        oddsModeLabel.textContent = customWeightsMode ? 'Odds: Custom Weights' : 'Odds: Equal 25%';
-        oddsModeBtn.classList.toggle('border-cs-gold/60', customWeightsMode);
-        renderContainerGrid();
+      paidModeBtn.addEventListener('click', () => {
+        state.freePlay = false;
+        saveState();
+        renderEconomyHeader();
       });
 
-      // Toggle Sound
+      freeModeBtn.addEventListener('click', () => {
+        state.freePlay = true;
+        spinStatusMsg.textContent = '';
+        saveState();
+        renderEconomyHeader();
+      });
+
       soundToggleBtn.addEventListener('click', () => {
         isMuted = !isMuted;
         soundIconOn.classList.toggle('hidden', isMuted);
@@ -1027,28 +1545,61 @@
         soundLabel.textContent = isMuted ? 'Muted' : 'Sound On';
       });
 
-      // Reset History & Counters
-      resetHistoryBtn.addEventListener('click', () => {
-        history = [];
-        totalOpened = 0;
-        SQUAD_ITEMS.forEach(item => item.count = 0);
+      resetStatsBtn.addEventListener('click', () => {
+        state = {
+          wallet: 100.00,
+          totalSpent: 0,
+          totalEarned: 0,
+          freePlay: state.freePlay,
+          oddsMode: state.oddsMode,
+          counts: { brett: 0, shane: 0, adam: 0, omar: 0 },
+          totalOpened: 0,
+          inventory: [],
+          history: []
+        };
+        currentPendingDrop = null;
+        spinStatusMsg.textContent = '';
+        saveState();
+        renderEconomyHeader();
         renderContainerGrid();
-        renderHistory();
+        renderTabs();
       });
 
-      // Spacebar shortcut to spin (when not spinning)
-      document.addEventListener('keydown', (e) => {
-        if (e.code === 'Escape' && !winnerModal.classList.contains('hidden')) {
-          closeWinnerModal();
-        }
+      oddsPresetBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.oddsMode = btn.dataset.odds;
+          saveState();
+          renderContainerGrid();
+        });
       });
 
+      tabInventoryBtn.addEventListener('click', () => {
+        activeTab = 'inventory';
+        renderTabs();
+      });
+
+      tabHistoryBtn.addEventListener('click', () => {
+        activeTab = 'history';
+        renderTabs();
+      });
+
+      inventorySortSelect.addEventListener('change', renderTabs);
+      sellAllBtn.addEventListener('click', sellAllInventory);
+
+      // Modal buttons
+      modalSellBtn.addEventListener('click', () => sellPendingDrop(false));
+      modalKeepBtn.addEventListener('click', () => keepPendingDrop(false));
+      modalSellAndSpinBtn.addEventListener('click', () => sellPendingDrop(true));
+      modalKeepAndSpinBtn.addEventListener('click', () => keepPendingDrop(true));
+
       // ==========================================
-      // 12. INITIALIZE
+      // 15. INITIALIZE
       // ==========================================
+      loadState();
       populateIdleTrack();
+      renderEconomyHeader();
       renderContainerGrid();
-      renderHistory();
+      renderTabs();
     })();
   </script>
 </body>
